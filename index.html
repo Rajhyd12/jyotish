@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jyotish Darpan - Rajkumar</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0f0f0f; color: white; padding: 15px; max-width: 600px; margin: auto; line-height: 1.6; }
+        .box { background: #1a1a1a; padding: 20px; margin-top: 15px; border-radius: 14px; border: 1px solid #333; box-shadow: 0 4px 15px rgba(0,255,204,0.1); }
+        h2 { color: #00ffcc; text-align: center; margin-bottom: 5px; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        h3 { color: #ffd700; margin-top: 15px; border-left: 4px solid #00ffcc; padding-left: 10px; }
+        label { display: block; margin-top: 12px; font-size: 14px; color: #bbb; }
+        input, select, button { width: 100%; padding: 12px; margin-top: 5px; border-radius: 10px; border: 1px solid #333; background: #222; color: white; box-sizing: border-box; }
+        .btn { background: #00ffcc; color: #000; font-weight: bold; cursor: pointer; border: none; margin-top: 20px; transition: 0.3s; }
+        .btn:hover { background: #00ccaa; }
+        .wa { background: #25D366; color: white; font-weight: bold; cursor: pointer; border: none; margin-top: 10px; }
+        table { width: 100%; margin-top: 15px; border-collapse: collapse; background: #111; }
+        td { border: 1px solid #444; padding: 15px; font-size: 20px; text-align: center; font-weight: bold; color: #00ffcc; }
+        hr { border: 0; border-top: 1px dashed #444; margin: 30px 0; }
+        .result-text { background: #222; padding: 10px; border-radius: 8px; margin-top: 10px; border-left: 3px solid #ffd700; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>🔢 Numerology</h2>
+        <p style="text-align:center; color:#aaa; margin-top:0;">By Rajkumar</p>
+        
+        <label>Full Name</label>
+        <input type="text" id="num_name" placeholder="Enter Full Name">
+        
+        <label>Date of Birth</label>
+        <input type="date" id="num_dob">
+        
+        <button class="btn" onclick="generateNumerology()">Generate Report</button>
+
+        <div id="num_output" style="display:none;">
+            <h3>📊 Numbers</h3>
+            <div id="num_result" class="result-text"></div>
+            <h3>🧠 Insight</h3>
+            <div id="num_insight" class="result-text"></div>
+            <h3>❌ Missing Numbers</h3>
+            <div id="num_missing" class="result-text"></div>
+            <h3>🧿 Remedies</h3>
+            <div id="num_remedies" class="result-text"></div>
+            
+            <button class="wa" onclick="whatsappNumerology()">Name Correction on WhatsApp</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="box">
+        <h2>🔢 Lo Shu Grid</h2>
+        <p style="text-align:center; color:#aaa; margin-top:0;">By Rajkumar</p>
+
+        <label>Date of Birth</label>
+        <input type="date" id="loshu_dob">
+        
+        <button class="btn" onclick="generateLoshu()">Generate Grid</button>
+
+        <div id="loshu_output" style="display:none;">
+            <h3>📊 Lo Shu Grid</h3>
+            <div id="loshu_grid"></div>
+            <h3>🔍 Analysis</h3>
+            <div id="loshu_analysis" class="result-text"></div>
+            <h3>🧿 Remedies</h3>
+            <div id="loshu_remedies" class="result-text"></div>
+            
+            <button class="wa" onclick="whatsappLoshu()">Consult on WhatsApp</button>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="box">
+        <h2>🔮 Astrology</h2>
+        <p style="text-align:center; color:#aaa; margin-top:0;">By Rajkumar</p>
+
+        <label>Full Name</label>
+        <input type="text" id="astro_name" placeholder="Name">
+        
+        <label>Birth Date</label>
+        <input type="date" id="astro_dob">
+        
+        <label>Birth Time</label>
+        <input type="time" id="astro_tob">
+        
+        <label>Place of Birth</label>
+        <input type="text" id="astro_pob" placeholder="City, State">
+
+        <label>Gender</label>
+        <select id="astro_gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label>Lagna (Ascendant)</label>
+        <select id="astro_lagna">
+            <option value="Aries">Aries</option><option value="Taurus">Taurus</option>
+            <option value="Gemini">Gemini</option><option value="Cancer">Cancer</option>
+            <option value="Leo">Leo</option><option value="Virgo">Virgo</option>
+            <option value="Libra">Libra</option><option value="Scorpio">Scorpio</option>
+            <option value="Sagittarius">Sagittarius</option><option value="Capricorn">Capricorn</option>
+            <option value="Aquarius">Aquarius</option><option value="Pisces">Pisces</option>
+        </select>
+
+        <button class="btn" onclick="generateAstrology()">Generate Astro Report</button>
+
+        <div id="astro_output" style="display:none;">
+            <h3>📊 Analysis</h3>
+            <div id="astro_result" class="result-text"></div>
+            <h3>🧠 Insight</h3>
+            <div id="astro_insight" class="result-text"></div>
+            <h3>🧿 Remedies</h3>
+            <div id="astro_remedies" class="result-text"></div>
+            
+            <button class="wa" onclick="whatsappAstrology()">Book Consultation on WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUM = "919966090908";
+        let numData = {}, loshuData = {}, astroData = {};
+
+        // Helper: Reduce to Single Digit
+        function reduce(num) {
+            num = Math.abs(num);
+            while (num > 9) {
+                num = num.toString().split("").reduce((a, b) => a + Number(b), 0);
+            }
+            return num;
+        }
+
+        // --- NUMEROLOGY LOGIC ---
+        function generateNumerology() {
+            let name = document.getElementById("num_name").value;
+            let dob = document.getElementById("num_dob").value;
+            if (!dob) return alert("Enter DOB");
+
+            let lifePath = reduce(dob.replaceAll("-", "").split("").reduce((a, b) => a + Number(b), 0));
+            
+            let map = { A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8 };
+            let dSum = 0;
+            name.toUpperCase().split("").forEach(ch => { if (map[ch]) dSum += map[ch]; });
+            let destiny = reduce(dSum);
+
+            let nums = dob.replaceAll("-", "").split("");
+            let missing = ["1","2","3","4","5","6","7","8","9"].filter(n => !nums.includes(n));
+
+            numData = {name, dob, lifePath, destiny, missing};
+
+            document.getElementById("num_result").innerHTML = `🔢 Life Path: ${lifePath}<br>🎯 Destiny: ${destiny}`;
+            document.getElementById("num_insight").innerHTML = getNumInsight(lifePath);
+            document.getElementById("num_missing").innerHTML = missing.length ? missing.join(", ") : "None";
+            document.getElementById("num_remedies").innerHTML = getNumRemedy(missing);
+            document.getElementById("num_output").style.display = "block";
+        }
+
+        function getNumInsight(l) {
+            let insights = ["", "Leader type, independent", "Emotional, partnership oriented", "Creative, expressive", "Hardworking, practical", "Freedom loving, adaptable", "Family oriented, responsible", "Spiritual, deep thinker", "Power, money karma strong", "Humanitarian, emotional"];
+            return insights[l] + "<br><br>🎯 Destiny number defines life direction";
+        }
+
+        function getNumRemedy(missing) {
+            let rMap = {"1":"Leadership (A,J,S)","2":"Emotions (B,K,T)","3":"Creativity (C,L,U)","4":"Stability (D,M,V)","5":"Communication (E,N,W)","6":"Love (F,O,X)","7":"Spirituality (G,P,Y)","8":"Money Power (H,Q,Z)","9":"Courage (I,R)"};
+            return missing.map(m => `${m} add karo → ${rMap[m]}`).join("<br>") || "All numbers balanced 👍";
+        }
+
+        function whatsappNumerology() {
+            let msg = `🔢 Numerology Name Correction\n👤 Name: ${numData.name}\n📅 DOB: ${numData.dob}\n🔢 Life Path: ${numData.lifePath}\n🎯 Destiny: ${numData.destiny}\n❌ Missing: ${numData.missing.join(", ")}\nNeed name correction`;
+            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // --- LO SHU LOGIC ---
+        function generateLoshu() {
+            let dob = document.getElementById("loshu_dob").value;
+            if (!dob) return alert("Enter DOB");
+            let nums = dob.replaceAll("-", "").split("");
+            let grid = {1:0,2:0,3:0,4:0,5:0,6:0,7:0,8:0,9:0};
+            nums.forEach(n => { if(grid[n] !== undefined) grid[n]++; });
+            
+            let missing = Object.keys(grid).filter(k => grid[k] == 0);
+            loshuData = {dob, missing};
+
+            let table = `<table>
+                <tr><td>${grid[4]||''}</td><td>${grid[9]||''}</td><td>${grid[2]||''}</td></tr>
+                <tr><td>${grid[3]||''}</td><td>${grid[5]||''}</td><td>${grid[7]||''}</td></tr>
+                <tr><td>${grid[8]||''}</td><td>${grid[1]||''}</td><td>${grid[6]||''}</td></tr>
+            </table>`;
+            
+            document.getElementById("loshu_grid").innerHTML = table;
+            document.getElementById("loshu_analysis").innerHTML = missing.length ? "Missing: " + missing.join(", ") : "Balanced Grid";
+            document.getElementById("loshu_remedies").innerHTML = getLoshuRemedy(missing);
+            document.getElementById("loshu_output").style.display = "block";
+        }
+
+        function getLoshuRemedy(missing) {
+            let rMap = {"1":"☀️ Sun: Jal chadhaye","2":"🌙 Moon: Doodh daan","3":"🪐 Jupiter: Peeli vastu","4":"☊ Rahu: Coconut daan","5":"☿ Mercury: Hari sabzi","6":"♀ Venus: Safed vastu","7":"☋ Ketu: Dog service","8":"♄ Saturn: Tel daan","9":"♂ Mars: Hanuman pooja"};
+            return missing.map(m => rMap[m]).join("<br>") || "All balanced 👍";
+        }
+
+        function whatsappLoshu() {
+            let msg = `🔢 Lo Shu Consultation\n📅 DOB: ${loshuData.dob}\n❌ Missing: ${loshuData.missing.join(", ")}\nNeed full reading`;
+            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // --- ASTROLOGY LOGIC ---
+        function generateAstrology() {
+            let name = document.getElementById("astro_name").value;
+            let dob = document.getElementById("astro_dob").value;
+            let tob = document.getElementById("astro_tob").value;
+            let pob = document.getElementById("astro_pob").value;
+            let gender = document.getElementById("astro_gender").value;
+            let lagna = document.getElementById("astro_lagna").value;
+            
+            if (!dob) return alert("Enter DOB");
+            let lp = reduce(dob.replaceAll("-", "").split("").reduce((a, b) => a + Number(b), 0));
+            
+            astroData = {name, dob, tob, pob, gender, lagna, lp};
+
+            document.getElementById("astro_result").innerHTML = `👤 Name: ${name || "Guest"}<br>🔢 Life Path: ${lp}<br>🏹 Lagna: ${lagna}`;
+            document.getElementById("astro_insight").innerHTML = `📍 Place: ${pob || "N/A"}<br>⏰ Time: ${tob || "N/A"}<br><br>🧿 Insight: You are in a karmic growth phase.`;
+            document.getElementById("astro_remedies").innerHTML = getLoshuRemedy([lp.toString()]); // Using shared remedy logic
+            document.getElementById("astro_output").style.display = "block";
+        }
+
+        function whatsappAstrology() {
+            let msg = `🔮 Astrology Consultation\n👤 Name: ${astroData.name}\n📅 DOB: ${astroData.dob}\n⏰ Time: ${astroData.tob}\n📍 Place: ${astroData.pob}\n🏹 Lagna: ${astroData.lagna}\n🔢 Life Path: ${astroData.lp}\nRequesting full reading`;
+            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+    </script>
+</body>
+</html>
